@@ -12,66 +12,149 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ComputerStore.MVC</a>
+                <a class="navbar-brand fw-bold text-dark" asp-area="" asp-controller="Home" asp-action="Index"> ComputerStore</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                    
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                            <a class="nav-link text-dark fw-semibold" asp-controller="Home" asp-action="Index">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Chính sách</a>
+                            <a class="nav-link text-dark fw-semibold" asp-controller="Home" asp-action="Privacy">Chính sách</a>
                         </li>
-
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold d-flex align-items-center" asp-controller="Cart" asp-action="Index">
+                                 Giỏ hàng
+                                <span class="badge bg-danger rounded-pill ms-1" style="font-size: 0.75rem;">3</span>
+                            </a>
+                        </li>
                         @if (User.IsInRole("Manager") || User.IsInRole("Staff"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link fw-bold text-primary" asp-controller="Admin" asp-action="Index">Khu vực Quản Trị</a>
+                                <a class="nav-link text-danger fw-bold" asp-controller="Admin" asp-action="Index"> Khu vực Quản Trị</a>
                             </li>
                         }
                     </ul>
 
+                    <div class="position-relative me-md-4 my-2 my-lg-0" style="width: 100%; max-width: 350px;">
+                        <div class="d-flex">
+                            <input id="liveSearchInput" class="form-control me-2 rounded-pill shadow-sm px-4" type="text" placeholder=" Bạn cần tìm máy gì?" autocomplete="off">
+                            <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="button">Tìm</button>
+                        </div>
+    
+                        <div id="searchDropdown" class="dropdown-menu w-100 shadow mt-2 position-absolute" style="top: 100%; left: 0; display: none; max-height: 400px; overflow-y: auto; border-radius: 15px; padding: 0; z-index: 1050;">
+                        </div>
+                    </div>
+
                     <ul class="navbar-nav">
                         @if (User.Identity.IsAuthenticated)
                         {
-                            <li class="nav-item">
-                                <span class="nav-link text-primary fw-bold">
+                            <li class="nav-item d-flex align-items-center">
+                                <a class="nav-link text-primary fw-bold text-decoration-none header-profile-link" asp-controller="Account" asp-action="Profile" title="Vào trang cá nhân">
+                                    <img src="https://ui-avatars.com/api/?name=@User.Identity.Name&background=random" class="rounded-circle me-1" style="width: 30px; height: 30px;">
                                     Xin chào, @User.Identity.Name!
-                                    (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)
-                                </span>
+                                    <small class="text-muted fw-normal">(@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</small>
+                                </a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+                            <li class="nav-item d-flex align-items-center">
+                                <a class="btn btn-sm btn-outline-danger ms-2 rounded-pill" asp-controller="Account" asp-action="Logout">Đăng xuất</a>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                                <a class="btn btn-danger rounded-pill px-4" asp-controller="Account" asp-action="Login">Đăng nhập</a>
                             </li>
                         }
                     </ul>
+
+                    <style>
+                                            .header-profile-link:hover {
+                                                background-color: #f8f9fa;
+                                                border-radius: 50rem;
+                                            }
+                    </style>
                 </div>
             </div>
         </nav>
     </header>
+    
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - ComputerStore.MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="border-top footer text-muted mt-5">
+        <div class="container py-3 d-flex justify-content-between align-items-center">
+            <span>&copy; 2026 - ComputerStore.MVC</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-decoration-none">Privacy Policy</a>
         </div>
     </footer>
+    
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+            $(document).ready(function () {
+                var searchInput = $('#liveSearchInput');
+                var searchDropdown = $('#searchDropdown');
+
+                // Khi người dùng gõ phím vào ô tìm kiếm
+                searchInput.on('input', function () {
+                    var keyword = $(this).val().trim();
+
+                    if (keyword.length > 0) {
+                        // Gửi ngầm từ khóa lên cái API chúng ta vừa tạo ở Bước 2
+                        $.ajax({
+                            url: '/Home/SearchAPI',
+                            type: 'GET',
+                            data: { keyword: keyword },
+                            success: function (data) {
+                                searchDropdown.empty(); // Xóa kết quả cũ đi
+
+                                if (data.length > 0) {
+                                    // Duyệt qua từng sản phẩm lấy được và vẽ ra giao diện
+                                    $.each(data, function (index, item) {
+                                        // Định dạng tiền tệ VNĐ
+                                        var formattedPrice = item.price.toLocaleString('vi-VN') + ' đ';
+                                
+                                        var html = `
+                                            <a href="/Products/Details/${item.id}" class="dropdown-item d-flex align-items-center py-2 border-bottom text-wrap">
+                                                <img src="${item.image}" style="width: 45px; height: 45px; object-fit: cover;" class="rounded me-3 border">
+                                                <div>
+                                                    <div class="fw-bold text-dark" style="font-size: 14px; white-space: normal;">${item.name}</div>
+                                                    <div class="text-danger fw-bold" style="font-size: 13px;">${formattedPrice}</div>
+                                                </div>
+                                            </a>
+                                        `;
+                                        searchDropdown.append(html);
+                                    });
+                                } else {
+                                    // Nếu không tìm thấy
+                                    searchDropdown.html('<div class="p-3 text-muted text-center small"> Không tìm thấy sản phẩm nào!</div>');
+                                }
+                                searchDropdown.show(); // Hiện hộp thoại lên
+                            }
+                        });
+                    } else {
+                        searchDropdown.hide(); // Nếu xóa hết chữ thì giấu hộp thoại đi
+                    }
+                });
+
+                // Ẩn hộp thoại nếu người dùng bấm chuột ra ngoài vùng tìm kiếm
+                $(document).on('click', function (e) {
+                    if (!$(e.target).closest('.position-relative').length) {
+                        searchDropdown.hide();
+                    }
+                });
+            });
+    </script>
 </body>
 </html>

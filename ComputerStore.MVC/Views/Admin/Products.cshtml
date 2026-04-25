@@ -1,0 +1,65 @@
+﻿@model IEnumerable<ComputerStore.MVC.Models.Product>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Quản lý Sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2> Quản lý Sản phẩm</h2>
+    <a href="/Products/Create" class="btn btn-primary fw-bold">+ Thêm Sản Phẩm Mới</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+         <strong>Tuyệt vời!</strong> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá bán</th>
+                        <th>Tồn kho</th>
+                        <th class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="6" class="text-center py-4">Chưa có sản phẩm nào trong Database.</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-muted">#@item.ProductId</td>
+                                <td>
+                                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://via.placeholder.com/50" : item.ImageUrl)" style="width: 50px; height: 50px; object-fit: cover;" class="rounded border" />
+                                </td>
+                                <td class="fw-bold">@item.ProductName</td>
+                                <td class="text-danger fw-bold">@item.Price.ToString("N0") VNĐ</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">@(item.StockQuantity ?? 0) chiếc</span>
+                                </td>
+                                <td class="text-center">
+                                    <a href="/Products/Edit/@item.ProductId" class="btn btn-sm btn-warning"> Sửa</a>
+                                    <a href="/Products/Delete/@item.ProductId" class="btn btn-sm btn-danger">Xóa</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

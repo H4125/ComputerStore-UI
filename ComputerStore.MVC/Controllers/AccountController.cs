@@ -101,5 +101,24 @@ namespace ComputerStore.MVC.Controllers
 
             return RedirectToAction("Login");
         }
+
+        
+        public IActionResult Profile()
+        {
+            // TODO (Backend): Sau này dùng User.Identity.Name hoặc User.FindFirst(ClaimTypes.NameIdentifier).Value 
+            // để tìm AppUser trong Database và truyền sang View nhé
+
+            return View();
+        }
+        public IActionResult Orders()
+        {
+            // Sau này Backend sẽ lấy danh sách đơn hàng ở đây
+            return View();
+        }
+        public IActionResult ChangePassword()
+        {
+
+            return View();
+        }
     }
 }

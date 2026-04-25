@@ -11,6 +11,15 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ComputerStoreDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+
+//  ĐOẠN THÊM MỚI SỐ 1: Đăng ký dịch vụ Session
+
+builder.Services.AddSession(options => {
+    options.IdleTimeout = TimeSpan.FromMinutes(30); // Giỏ hàng tồn tại 30 phút
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 // 3. Cấu hình Đăng nhập bằng Cookie thuần túy (Không dùng Identity)
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -33,6 +42,12 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+
+// ĐOẠN THÊM MỚI SỐ 2: Kích hoạt Session
+// BẮT BUỘC  nằm giữa UseRouting() và UseAuthentication()
+
+app.UseSession();
 
 // CỰC KỲ QUAN TRỌNG: Hai dòng này phải nằm theo đúng thứ tự
 app.UseAuthentication();

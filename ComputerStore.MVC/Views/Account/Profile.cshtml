@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Trang cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // @model ComputerStore.MVC.Models.AppUser (Mở comment này ra khi có dữ liệu thật)
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row">
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-body text-center p-4 bg-dark text-white">
+                    <img src="https://ui-avatars.com/api/?name=@User.Identity.Name&background=0D8ABC&color=fff&size=128" alt="Avatar" class="rounded-circle border border-3 border-white mb-3 shadow" style="width: 100px; height: 100px;">
+                    <h5 class="fw-bold mb-1">@User.Identity.Name</h5>
+                    <p class="mb-0 text-white-50 small">Thành viên thân thiết</p>
+                </div>
+                    <div class="list-group list-group-flush">
+                        <a href="/Account/Profile" class="list-group-item list-group-item-action active fw-bold py-3">
+                             Thông tin hồ sơ
+                        </a>
+    
+                        <a href="/Account/Orders" class="list-group-item list-group-item-action py-3 text-secondary">
+                             Đơn hàng của tôi
+                        </a>
+    
+                        <a href="/Account/ChangePassword" class="list-group-item list-group-item-action py-3 text-secondary">
+                             Đổi mật khẩu
+                        </a>
+    
+                        <a href="/Account/Logout" class="list-group-item list-group-item-action py-3 text-danger fw-bold">
+                            Đăng xuất
+                        </a>
+                    </div>
+            </div>
+        </div>
+
+        <div class="col-md-8 col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+                    <h4 class="fw-bold">Hồ sơ của tôi</h4>
+                    <p class="text-muted small">Quản lý thông tin hồ sơ để bảo mật tài khoản</p>
+                    <hr>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    <form>
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label text-muted fw-semibold">Tên đăng nhập</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control bg-light" value="@User.Identity.Name" readonly>
+                                <div class="form-text">Tên đăng nhập không thể thay đổi.</div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label text-muted fw-semibold">Họ và Tên</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control" value="Người dùng ẩn danh" placeholder="Nhập họ và tên của bạn">
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label text-muted fw-semibold">Email</label>
+                            <div class="col-sm-9">
+                                <input type="email" class="form-control" value="email.cua.ban@gmail.com" placeholder="Nhập email">
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <label class="col-sm-3 col-form-label text-muted fw-semibold">Số điện thoại</label>
+                            <div class="col-sm-9">
+                                <input type="tel" class="form-control" value="0987654321" placeholder="Nhập số điện thoại">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-9 offset-sm-3">
+                                <button type="button" class="btn btn-primary px-4 py-2 rounded-pill fw-bold shadow-sm">Lưu Thay Đổi</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Làm mượt nút bấm Menu bên trái */
+    .list-group-item {
+        transition: all 0.2s ease-in-out;
+    }
+    .list-group-item:hover:not(.active) {
+        background-color: #f8f9fa;
+        padding-left: 1.5rem !important; /* Hiệu ứng thụt lề khi hover */
+    }
+</style>

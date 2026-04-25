@@ -1,28 +1,89 @@
 ﻿@{
-    ViewData["Title"] = "Bảng Điều Khiển";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Tổng quan hệ thống";
 }
 
-<div class="container mt-4">
-    <h2>Chào mừng đến với Khu vực Quản Trị</h2>
-    <p>Chỉ có Nhân viên và Quản lý mới nhìn thấy trang này!</p>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2> Bảng điều khiển</h2>
+    <span class="text-muted">Cập nhật lúc: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
+</div>
 
-    <div class="row mt-4">
-        <div class="col-md-4">
-            <div class="card text-white bg-primary mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Quản lý Sản phẩm</h5>
-                    <p class="card-text">Thêm, sửa, xóa máy tính và linh kiện.</p>
-                    <a asp-controller="Products" asp-action="Index" class="btn btn-light text-primary fw-bold">Vào Quản Lý</a>
-                </div>
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-dark  text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase fw-bold text-white">Doanh thu tháng</h6>
+                <h3 class="mb-0">125.500.000đ</h3>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card text-white bg-success mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Quản lý Đơn hàng</h5>
-                    <p class="card-text">Duyệt đơn và giao hàng cho khách.</p>
-                </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-dark text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase fw-bold bg-dark text-white">Đơn hàng mới</h6>
+                <h3 class="mb-0">24 <span class="fs-6 fw-normal text-white">đơn</span></h3>
             </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-dark text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase fw-bold bg-dark text-white">Tổng khách hàng</h6>
+                <h3 class="mb-0">1,024 <span class="fs-6 fw-normal text-white">người</span></h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-dark text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase fw-bold text-white">Sắp hết hàng</h6>
+                <h3 class="mb-0">5 <span class="fs-6 fw-normal text-white">sản phẩm</span></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"> Đơn hàng chờ xử lý gần đây</h5>
+        <a href="#" class="btn btn-sm btn-outline-secondary">Xem tất cả đơn hàng</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã ĐH</th>
+                        <th>Tên Khách Hàng</th>
+                        <th>Ngày Đặt</th>
+                        <th>Tổng Tiền</th>
+                        <th>Trạng Thái</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-bold text-primary">#ORD-2026</td>
+                        <td>Nguyễn Văn A</td>
+                        <td>@DateTime.Now.ToString("dd/MM/yyyy")</td>
+                        <td class="fw-bold text-danger">25.000.000đ</td>
+                        <td><span class="badge bg-warning text-dark">Chờ xác nhận</span></td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-info text-white">Duyệt đơn</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-primary">#ORD-2025</td>
+                        <td>Trần Thị B</td>
+                        <td>@DateTime.Now.AddDays(-1).ToString("dd/MM/yyyy")</td>
+                        <td class="fw-bold text-danger">12.500.000đ</td>
+                        <td><span class="badge bg-warning text-dark">Chờ xác nhận</span></td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-info text-white">Duyệt đơn</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
