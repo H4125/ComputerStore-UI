@@ -74,5 +74,12 @@ namespace ComputerStore.MVC.Controllers
 
             return View(customers);
         }
+
+
+        
+        public IActionResult RevenueReport()
+        {
+            return View(); // Nó sẽ tìm file RevenueReport.cshtml trong thư mục Views/Admin
+        }
     }
 }

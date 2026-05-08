@@ -20,3 +20,68 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Nút bấm mở Chat */
+#open-chat {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    z-index: 1000;
+}
+
+/* Khung Chat */
+.chat-widget {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 320px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 1000;
+    display: none;
+    border: 1px solid #dee2e6;
+}
+
+.chat-body {
+    height: 300px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bubble tin nhắn */
+.chat-message {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+
+/* Tin nhắn của bản thân */
+.msg-self {
+    background-color: #0d6efd;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 2px;
+}
+
+/* Tin nhắn của người khác gửi đến */
+.msg-other {
+    background-color: #e9ecef;
+    color: black;
+    margin-right: auto;
+    border-bottom-left-radius: 2px;
+}
+
+.msg-author {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-bottom: 2px;
+    display: block;
+}

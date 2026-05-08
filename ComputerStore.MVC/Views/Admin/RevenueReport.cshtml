@@ -1,0 +1,195 @@
+﻿@{
+    ViewData["Title"] = "Báo Cáo Doanh Thu";
+     Layout = "~/Views/Shared/_AdminLayout.cshtml"; 
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<div class="container-fluid mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <h2 class="text-primary fw-bold mb-0">
+            <i class="fas fa-tachometer-alt me-2"></i>Báo Cáo Cửa Hàng
+        </h2>
+        <span class="text-muted"><i class="far fa-calendar-alt me-1"></i> Dữ liệu cập nhật năm @DateTime.Now.Year</span>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 border-start border-primary border-4 shadow-sm h-100 py-2 summary-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-primary text-uppercase mb-1">Tổng Doanh Thu</div>
+                            <div class="h4 mb-0 fw-bold text-gray-800" id="sum-rev">...</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300" style="opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 border-start border-success border-4 shadow-sm h-100 py-2 summary-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-success text-uppercase mb-1">Số Đơn Hàng</div>
+                            <div class="h4 mb-0 fw-bold text-gray-800" id="sum-ord">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-shopping-cart fa-2x text-gray-300" style="opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 border-start border-info border-4 shadow-sm h-100 py-2 summary-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-info text-uppercase mb-1">Tổng Sản Phẩm</div>
+                            <div class="h4 mb-0 fw-bold text-gray-800" id="sum-pro">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-laptop fa-2x text-gray-300" style="opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 border-start border-warning border-4 shadow-sm h-100 py-2 summary-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-warning text-uppercase mb-1">Khách Hàng</div>
+                            <div class="h4 mb-0 fw-bold text-gray-800" id="sum-cus">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300" style="opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-lg-7 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header py-3 bg-white d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 fw-bold text-primary"><i class="fas fa-chart-area me-2"></i>Biểu Đồ Doanh Thu Năm Nay</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-area" style="position: relative; height:350px; width:100%">
+                        <canvas id="revChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-lg-5 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header py-3 bg-white d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 fw-bold text-primary"><i class="fas fa-chart-pie me-2"></i>Top Sản Phẩm Bán Chạy</h6>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <div class="chart-pie pt-4 pb-2" style="position: relative; height:250px; width:100%">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center small text-muted">
+                        * Dữ liệu dựa trên tổng số lượng sản phẩm đã bán.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .summary-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .summary-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+    .text-gray-800 { color: #5a5c69 !important; }
+    .text-gray-300 { color: #dddfeb !important; }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const formatVND = (v) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(v);
+
+        // Đổ dữ liệu 4 thẻ Summary
+        fetch('@Url.Action("GetDashboardSummary", "Admin")').then(r => r.json()).then(d => {
+            document.getElementById('sum-rev').innerText = formatVND(d.revenue);
+            document.getElementById('sum-ord').innerText = d.orders;
+            document.getElementById('sum-pro').innerText = d.products;
+            document.getElementById('sum-cus').innerText = d.customers;
+        });
+
+        // Cấu hình Biểu đồ Line (Doanh thu)
+        fetch('@Url.Action("GetRevenueData", "Admin")').then(r => r.json()).then(d => {
+            new Chart(document.getElementById('revChart'), {
+                type: 'line',
+                data: { 
+                    labels: d.map(i => i.label), 
+                    datasets: [{ 
+                        label: 'Doanh thu (VNĐ)', 
+                        data: d.map(i => i.value), 
+                        borderColor: '#4e73df', 
+                        backgroundColor: 'rgba(78, 115, 223, 0.1)', // Thêm nền mờ cho đẹp
+                        borderWidth: 3,
+                        pointBackgroundColor: '#4e73df',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#4e73df',
+                        pointRadius: 4,
+                        fill: true, 
+                        tension: 0.4 // Đường cong mềm mại hơn
+                    }] 
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { borderDash: [2, 2] } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+
+        // Cấu hình Biểu đồ Doughnut (Top Sản phẩm)
+        fetch('@Url.Action("GetTopProducts", "Admin")').then(r => r.json()).then(d => {
+            new Chart(document.getElementById('pieChart'), {
+                type: 'doughnut',
+                data: { 
+                    labels: d.map(i => i.productName), 
+                    datasets: [{ 
+                        data: d.map(i => i.quantity), 
+                        backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'],
+                        hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf', '#dda20a', '#be2617'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }] 
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } }
+                    },
+                    cutout: '70%' // Làm cho vòng tròn mảnh hơn, hiện đại hơn
+                }
+            });
+        });
+    </script>
+}
