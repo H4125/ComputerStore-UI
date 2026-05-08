@@ -81,5 +81,46 @@ namespace ComputerStore.MVC.Controllers
         {
             return View(); // Nó sẽ tìm file RevenueReport.cshtml trong thư mục Views/Admin
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetDashboardSummary()
+        {
+            var data = new
+            {
+                revenue = await _context.Orders.Where(o => o.Status != "Cancelled").SumAsync(o => (decimal?)o.TotalAmount) ?? 0,
+                orders = await _context.Orders.CountAsync(),
+                products = await _context.Products.CountAsync(),
+                customers = await _context.AppUsers.CountAsync(u => u.Role == "Member")
+            };
+            return Json(data);
+        }
+        //Tinh tổng doanh thu theo tháng
+        [HttpGet]
+        public async Task<IActionResult> GetRevenueData()
+        {
+            var currentYear = DateTime.Now.Year;
+            var rawData = await _context.Orders
+                .Where(o => o.OrderDate.HasValue && o.OrderDate.Value.Year == currentYear && o.Status != "Cancelled")
+                .GroupBy(o => o.OrderDate.Value.Month)
+                .Select(g => new { Month = g.Key, Total = g.Sum(o => o.TotalAmount) }).ToListAsync();
+
+            var result = Enumerable.Range(1, 12).Select(m => new {
+                label = $"Tháng {m}",
+                value = rawData.FirstOrDefault(d => d.Month == m)?.Total ?? 0
+            });
+            return Json(result);
+        }
+        //thống kê top 5 sản phẩm bán chạy
+        [HttpGet]
+        public async Task<IActionResult> GetTopProducts()
+        {
+            var data = await _context.OrderDetails
+                .GroupBy(od => od.ProductId)
+                .Select(g => new {
+                    productName = _context.Products.Where(p => p.ProductId == g.Key).Select(p => p.ProductName).FirstOrDefault() ?? "Ẩn",
+                    quantity = g.Sum(od => od.Quantity)
+                }).OrderByDescending(x => x.quantity).Take(5).ToListAsync();
+            return Json(data);
+        }
     }
 }
